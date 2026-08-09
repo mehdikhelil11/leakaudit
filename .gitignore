@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# cached embeddings / hashes
+.leakaudit_cache/
+*.npy
+*.npz
+
+# downloaded datasets
+data/
+~/.cache/
+
+# outputs
+results/**/*.html
+results/**/*.png
+!results/.gitkeep
+
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# local editor/tooling config
+.claude/

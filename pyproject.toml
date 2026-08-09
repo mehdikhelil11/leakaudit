@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leakaudit"
+version = "0.1.0"
+description = "Audit train/test splits in image datasets for near-duplicate contamination, and measure how much it inflates reported accuracy."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mehdi Khelil", email = "mehdikhelil2204@gmail.com" }]
+keywords = ["machine-learning", "computer-vision", "data-leakage", "benchmark", "evaluation", "near-duplicate"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "ImageHash>=4.3",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "tqdm>=4.65",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+faiss = ["faiss-cpu>=1.7"]
+report = ["matplotlib>=3.7"]
+app = ["streamlit>=1.30"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+leakaudit = "leakaudit.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/mehdikhelil11/leakaudit"
+Issues = "https://github.com/mehdikhelil11/leakaudit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = ["slow: needs a pretrained backbone (deselect with -m 'not slow')"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+# Pinned explicitly so CI lints the same way regardless of any ambient ruff config.
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF", "PIE", "FURB"]
+
+[tool.ruff.lint.per-file-ignores]
+# typer's entire API is function calls in argument defaults; B008 is a false positive here.
+"src/leakaudit/cli.py" = ["B008"]
+# These embed HTML/CSS templates, where wrapping lines hurts readability rather than helping.
+"src/leakaudit/verify.py" = ["E501"]
+"src/leakaudit/report.py" = ["E501"]
